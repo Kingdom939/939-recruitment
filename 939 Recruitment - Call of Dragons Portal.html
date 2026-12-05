@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>939 RECRUITMENT | Call of Dragons Migration Portal</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cinzel (Fantasy Headers), Rajdhani (Gaming Stats), Inter (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            fantasy: ['Cinzel', 'serif'],
+            gaming: ['Rajdhani', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07090f',
+              900: '#0b0e17',
+              800: '#121827',
+              700: '#1a2236',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #07090f;
+      color: #e2e8f0;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(79, 70, 229, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(217, 119, 6, 0.06) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.18);
+    }
+
+    .gold-border-gradient {
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .glass-card {
+      background: rgba(18, 24, 39, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(145deg, rgba(26, 34, 54, 0.85), rgba(11, 14, 23, 0.92));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #28334d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .animate-pulse-slow {
+      animation: pulseSlow 3s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#top" onclick="switchView('public')" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-800 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-dragon text-slate-950 text-lg sm:text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-fantasy font-bold text-lg sm:text-xl tracking-wider text-white">939 RECRUITMENT</span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-gaming font-bold uppercase tracking-widest bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                KD #939
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400 font-medium tracking-wide" data-i18n="nav_subtitle">Call of Dragons • Migration Portal</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav id="public-nav-links" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#kingdom-info" class="hover:text-amber-400 transition-colors" data-i18n="nav_why">Tại sao chọn #939</a>
+          <a href="#slots-section" class="hover:text-amber-400 transition-colors" data-i18n="nav_slots">Chỉ tiêu di cư</a>
+          <a href="#apply-section" class="hover:text-amber-400 transition-colors" data-i18n="nav_apply">Nộp đơn ứng tuyển</a>
+          <a href="#status-section" class="hover:text-amber-400 transition-colors" data-i18n="nav_status">Tra cứu hồ sơ</a>
+        </nav>
+
+        <!-- Action Controls: Language Toggle & Admin Portal -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Bilingual Switcher -->
+          <button id="lang-toggle-btn" onclick="toggleLanguage()" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700/80 hover:border-amber-500/50 text-xs sm:text-sm font-semibold text-slate-200 transition-all cursor-pointer" title="Switch Language / Đổi ngôn ngữ">
+            <i class="fa-solid fa-globe text-amber-400"></i>
+            <span id="current-lang-label">VI / EN</span>
+          </button>
+
+          <!-- Admin Button -->
+          <button id="admin-nav-btn" onclick="handleAdminNavClick()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span class="hidden sm:inline" data-i18n="nav_admin">Quản trị (R4/R5)</span>
+            <span class="sm:hidden">Admin</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC PORTAL VIEW ==================== -->
+  <main id="public-view" class="flex-grow">
+    
+    <!-- Hero Section -->
+    <section id="top" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-4xl mx-auto">
+          
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-medium mb-6 animate-pulse-slow">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span data-i18n="hero_badge">MỞ CỔNG TIẾP NHẬN DI CƯ • CALL OF DRAGONS</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-fantasy text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-5">
+            <span class="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">939 RECRUITMENT</span>
+            <span class="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-slate-200 mt-2" data-i18n="hero_subtitle">
+              Chiêu Mộ Chiến Binh Tinh Nhuệ Từ Các Server Gia Nhập Vương Quốc #939
+            </span>
+          </h1>
+
+          <!-- Hero Description -->
+          <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-9" data-i18n="hero_desc">
+            Chúng tôi tìm kiếm những Lãnh Chúa nhiệt huyết, giàu kinh nghiệm thực chiến KvK/SoS và tinh thần đồng đội cao để cùng chinh phục mọi mùa giải. Không nội chiến – Tổ chức bài bản – Cộng đồng quốc tế & Việt Nam đoàn kết.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#apply-section" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-scroll"></i>
+              <span data-i18n="hero_cta_apply">Đăng Ký Gia Nhập Ngay</span>
+            </a>
+            <a href="#status-section" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 hover:border-amber-500/40 text-white font-semibold text-base transition-all flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-magnifying-glass text-amber-400"></i>
+              <span data-i18n="hero_cta_status">Kiểm Tra Trạng Thái Đơn</span>
+            </a>
+          </div>
+
+          <!-- Quick Kingdom Highlights Strip -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-14">
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+              <div class="font-gaming text-2xl sm:text-3xl font-bold text-amber-400">KD #939</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_kingdom">Vương Quốc Thống Nhất</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+              <div class="font-gaming text-2xl sm:text-3xl font-bold text-emerald-400">0%</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_civilwar">Nội Chiến / Drama</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+              <div class="font-gaming text-2xl sm:text-3xl font-bold text-sky-400">24/7</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_timezone">Hỗ Trợ Đa Múi Giờ</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+              <div class="font-gaming text-2xl sm:text-3xl font-bold text-purple-400" id="hero-total-slots-display">35</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="stat_tickets">Tổng Chỉ Tiêu Vé Di Cư</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Join KD #939 Section -->
+    <section id="kingdom-info" class="py-14 border-t border-slate-800/70 bg-obsidian-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-white" data-i18n="why_title">Quyền Lợi Khi Chuyển Về Vương Quốc #939</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto" data-i18n="why_subtitle">Môi trường phát triển bền vững cho cả người chơi nạp và người chơi cày cuốc chăm chỉ.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-4">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="perk1_title">Ban Lãnh Đạo Kinh Nghiệm</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="perk1_desc">Đội ngũ R4/R5 có kinh nghiệm điều quân qua nhiều mùa KvK/SoS, chiến thuật rõ ràng, phân chia mục tiêu công bằng và minh bạch.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl mb-4">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="perk2_title">Xoay Vòng MGE & Phần Thưởng</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="perk2_desc">Sự kiện Thống Đốc Mạnh Nhất (MGE) được sắp xếp thứ hạng minh bạch cho các đầu tàu Rally/Garrison và thành viên đóng góp tích cực.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4">
+              <i class="fa-solid fa-handshake-angle"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="perk3_title">Cộng Đồng Đoàn Kết & Sôi Động</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="perk3_desc">Hỗ trợ tài nguyên xây dựng, săn Behemoth hàng ngày, Discord hoạt động sôi nổi giao lưu giữa anh em Việt Nam và bạn bè quốc tế.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Migration Slots Section -->
+    <section id="slots-section" class="py-14 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-xs font-gaming font-bold uppercase tracking-widest text-amber-400" data-i18n="slots_tag">CẬP NHẬT TRỰC TIẾP TỪ HỘI ĐỒNG #939</span>
+            <h2 class="font-fantasy text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="slots_title">Chỉ Tiêu Tuyển Quân & Vé Di Cư</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400" data-i18n="slots_note">* Số lượng slot tự động cập nhật khi R4/R5 phê duyệt hồ sơ.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="slots-cards-container">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Zone: Application Form & Status Lookup -->
+    <section id="apply-section" class="py-14 border-t border-slate-800/70 bg-obsidian-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left 8 Columns: Recruitment Application Form -->
+          <div class="lg:col-span-8 glass-card-gold rounded-2xl p-6 sm:p-8 gold-glow">
+            <div class="flex items-center gap-3 border-b border-slate-700/80 pb-5 mb-6">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                <i class="fa-solid fa-file-signature text-lg"></i>
+              </div>
+              <div>
+                <h2 class="font-fantasy text-xl sm:text-2xl font-bold text-white" data-i18n="form_title">Hồ Sơ Đăng Ký Di Cư Về #939</h2>
+                <p class="text-xs sm:text-sm text-slate-400" data-i18n="form_subtitle">Vui lòng điền chính xác thông số nhân vật trong Call of Dragons để R4/R5 xét duyệt.</p>
+              </div>
+            </div>
+
+            <form id="recruitment-form" onsubmit="handleApplicationSubmit(event)" class="space-y-5">
+              
+              <!-- Row 1: IGN & Lord ID -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_ign">Tên Nhân Vật (In-Game Name)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="text" id="app-ign" required placeholder="VD: DragonSlayer99"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_lord_id">Lord ID (Dùng để tra cứu đơn)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="text" id="app-lord-id" required pattern="[0-9]+" placeholder="VD: 18492034"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white font-gaming text-base tracking-wide outline-none transition-all">
+                </div>
+              </div>
+
+              <!-- Row 2: Current Server & VIP Level -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_server">Server Hiện Tại (Current Kingdom)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="text" id="app-server" required placeholder="VD: #915"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_vip">Cấp Độ VIP (VIP Level)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <select id="app-vip" required
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+                    <option value="VIP 10">VIP 10</option>
+                    <option value="VIP 11">VIP 11</option>
+                    <option value="VIP 12">VIP 12</option>
+                    <option value="VIP 13">VIP 13</option>
+                    <option value="VIP 14" selected>VIP 14</option>
+                    <option value="VIP 15">VIP 15</option>
+                    <option value="VIP 16">VIP 16</option>
+                    <option value="VIP 17">VIP 17</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Row 3: Combat Stats (Power, Merits, Dead Units) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_power">Lực Chiến (Triệu / M)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <div class="relative">
+                    <input type="number" step="0.1" min="5" max="999" id="app-power" required placeholder="48.5"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white font-gaming text-base outline-none transition-all pr-10">
+                    <span class="absolute right-3.5 top-3 text-xs font-bold text-amber-400">M</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_merits">Công Trạng / Merits (M)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <div class="relative">
+                    <input type="number" step="0.1" min="0" max="9999" id="app-merits" required placeholder="125.0"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white font-gaming text-base outline-none transition-all pr-10">
+                    <span class="absolute right-3.5 top-3 text-xs font-bold text-emerald-400">M</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_deads">Lính Tử Trận (Units Lost)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="text" id="app-deads" required placeholder="VD: 1.8M"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white font-gaming text-base outline-none transition-all">
+                </div>
+              </div>
+
+              <!-- Row 4: Main Legion & Main Hero Pairings -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_legion">Binh Chủng Chủ Lực (Main Legion)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <select id="app-legion" required
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+                    <option value="Magic / Mage" data-i18n="opt_mage">Pháp Sư (Magic / Mage)</option>
+                    <option value="Cavalry" data-i18n="opt_cav">Kỵ Binh (Cavalry)</option>
+                    <option value="Infantry" data-i18n="opt_inf">Bộ Binh (Infantry)</option>
+                    <option value="Marksman" data-i18n="opt_mark">Xạ Thủ / Cung (Marksman)</option>
+                    <option value="Flying / Celestan" data-i18n="opt_fly">Không Quân (Flying Units)</option>
+                    <option value="Rally / Garrison Lead" data-i18n="opt_rally">Đầu Tàu Rally / Garrison</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_heroes">Cặp Tướng Chính (Main Heroes)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="text" id="app-heroes" required placeholder="VD: Lilya/Velyn (Awakened), Maggrat/Zayda"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+                </div>
+              </div>
+
+              <!-- Row 5: Contact Discord & Zalo/FB -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_discord">Discord Username (Bắt buộc)</span> <span class="text-rose-400">*</span>
+                  </label>
+                  <div class="relative">
+                    <i class="fa-brands fa-discord absolute left-3.5 top-3.5 text-indigo-400"></i>
+                    <input type="text" id="app-discord" required placeholder="VD: dragonslayer#0001"
+                      class="w-full pl-10 pr-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    <span data-i18n="lbl_social">Zalo / Facebook / Telegram (Tùy chọn)</span>
+                  </label>
+                  <input type="text" id="app-social" placeholder="VD: Zalo 0909xxxxxx hoặc link FB"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+                </div>
+              </div>
+
+              <!-- Row 6: Screenshot Link -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <span data-i18n="lbl_screenshot">Link Ảnh Hồ Sơ / Bảng Thành Tích (Imgur, Discord, Lightshot...)</span>
+                </label>
+                <input type="url" id="app-screenshot" placeholder="https://i.imgur.com/..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all">
+              </div>
+
+              <!-- Row 7: Note / Motivation -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <span data-i18n="lbl_note">Giới Thiệu Thêm / Số Lượng Vé Di Cư Đang Có</span>
+                </label>
+                <textarea id="app-note" rows="3" placeholder="VD: Tôi hiện có sẵn 4 vé di cư, online thường xuyên khung giờ đánh đèo, muốn đi cùng nhóm 3 người bạn..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-white text-sm outline-none transition-all"></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="pt-2">
+                <button type="submit" id="submit-app-btn"
+                  class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-base shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span data-i18n="btn_submit_app">Gửi Hồ Sơ Ứng Tuyển Về #939</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Right 4 Columns: Status Checker & Kingdom Rules -->
+          <div id="status-section" class="lg:col-span-4 space-y-6">
+            
+            <!-- Status Lookup Card -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-700/80">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                  <i class="fa-solid fa-id-card-clip text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-fantasy text-lg font-bold text-white" data-i18n="lookup_title">Tra Cứu Hồ Sơ</h3>
+                  <p class="text-xs text-slate-400" data-i18n="lookup_subtitle">Nhập Lord ID để xem kết quả xét duyệt</p>
+                </div>
+              </div>
+
+              <form onsubmit="handleStatusLookup(event)" class="space-y-3">
+                <div>
+                  <input type="text" id="lookup-lord-id" required placeholder="Nhập Lord ID (VD: 10293847)"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-sky-400 text-white font-gaming text-base outline-none transition-all">
+                </div>
+                <button type="submit"
+                  class="w-full py-3 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span data-i18n="btn_lookup">Kiểm Tra Ngay</span>
+                </button>
+              </form>
+
+              <!-- Demo IDs Hint -->
+              <div class="mt-3 text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5">
+                <span data-i18n="lookup_demo_hint">ID mẫu thử nghiệm:</span>
+                <button type="button" onclick="quickLookup('8829104')" class="text-amber-400/90 hover:underline font-gaming">8829104</button>,
+                <button type="button" onclick="quickLookup('7741209')" class="text-amber-400/90 hover:underline font-gaming">7741209</button>
+              </div>
+
+              <!-- Lookup Result Box -->
+              <div id="lookup-result-box" class="hidden mt-5 pt-5 border-t border-slate-700/80">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Migration Requirements Checklist -->
+            <div class="glass-card rounded-2xl p-6 border border-slate-700/80">
+              <h3 class="font-fantasy text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-amber-400"></i>
+                <span data-i18n="req_title">Tiêu Chuẩn Tuyển Chọn</span>
+              </h3>
+              <ul class="space-y-3 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                  <span data-i18n="req_1">Tỷ lệ Công trạng (Merits) tương xứng với Lực chiến (Ưu tiên người chơi năng nổ đánh chiến trường).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                  <span data-i18n="req_2">Tuân thủ tuyệt đối luật Vương quốc #939, không tự ý tấn công thành viên cùng server.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                  <span data-i18n="req_3">Có mặt trên Discord trong các trận đánh lớn (Mở đèo, tranh đoạt đền/rồng).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                  <span data-i18n="req_4">Hỗ trợ phỏng vấn nhanh qua Discord trước khi cấp vé chính thức.</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <section id="admin-view" class="hidden flex-grow py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Admin Top Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800 mb-8">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">R4 / R5 Command Center</span>
+            <span id="cloud-sync-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-medium flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Sync
+            </span>
+          </div>
+          <h1 class="font-fantasy text-2xl sm:text-3xl font-bold text-white mt-2" data-i18n="adm_title">Quản Lý Tuyển Dụng Vương Quốc #939</h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="exportToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-600/20">
+            <i class="fa-solid fa-file-excel"></i>
+            <span data-i18n="adm_export">Xuất Excel (CSV)</span>
+          </button>
+          <button onclick="openSlotSettingsModal()" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-amber-500/40 text-amber-400 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-sliders"></i>
+            <span data-i18n="adm_edit_slots">Cài Đặt Chỉ Tiêu</span>
+          </button>
+          <button onclick="switchView('public')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span data-i18n="adm_back">Về Trang Chính</span>
+          </button>
+          <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-slate-400 uppercase font-semibold" data-i18n="kpi_total">Tổng Hồ Sơ</div>
+          <div id="kpi-total-val" class="font-gaming text-3xl font-bold text-white mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-amber-400 uppercase font-semibold" data-i18n="kpi_pending">Chờ Duyệt</div>
+          <div id="kpi-pending-val" class="font-gaming text-3xl font-bold text-amber-400 mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-emerald-400 uppercase font-semibold" data-i18n="kpi_approved">Đã Duyệt (Giữ Vé)</div>
+          <div id="kpi-approved-val" class="font-gaming text-3xl font-bold text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-sky-400 uppercase font-semibold" data-i18n="kpi_avg_power">Lực Chiến TB</div>
+          <div id="kpi-avg-power-val" class="font-gaming text-3xl font-bold text-sky-400 mt-1">0M</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 col-span-2 lg:col-span-1">
+          <div class="text-xs text-purple-400 uppercase font-semibold" data-i18n="kpi_total_merits">Tổng Công Trạng</div>
+          <div id="kpi-total-merits-val" class="font-gaming text-3xl font-bold text-purple-400 mt-1">0M</div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="relative flex-grow max-w-md">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+          <input type="text" id="admin-search-input" oninput="renderAdminTable()" placeholder="Tìm theo Tên, Lord ID, Server, Discord..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-500 text-white text-sm outline-none">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="admin-status-filter" onchange="renderAdminTable()" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-slate-200 text-sm outline-none">
+            <option value="ALL" data-i18n="flt_all_status">Tất cả trạng thái</option>
+            <option value="PENDING" data-i18n="status_pending">Chờ duyệt</option>
+            <option value="INTERVIEW" data-i18n="status_interview">Cần phỏng vấn</option>
+            <option value="APPROVED" data-i18n="status_approved">Đã duyệt (Giữ vé)</option>
+            <option value="REJECTED" data-i18n="status_rejected">Từ chối</option>
+          </select>
+
+          <select id="admin-sort-filter" onchange="renderAdminTable()" class="px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-slate-200 text-sm outline-none">
+            <option value="NEWEST" data-i18n="sort_newest">Mới nhất trước</option>
+            <option value="POWER_DESC" data-i18n="sort_power">Lực chiến cao -> thấp</option>
+            <option value="MERITS_DESC" data-i18n="sort_merits">Công trạng cao -> thấp</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Applicants Table -->
+      <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-obsidian-950/90 border-b border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <th class="py-4 px-5" data-i18n="th_player">Người Chơi / ID</th>
+                <th class="py-4 px-4" data-i18n="th_server">Server / VIP</th>
+                <th class="py-4 px-4" data-i18n="th_stats">Lực Chiến / Merits</th>
+                <th class="py-4 px-4" data-i18n="th_legion">Binh Chủng & Tướng</th>
+                <th class="py-4 px-4" data-i18n="th_contact">Liên Hệ</th>
+                <th class="py-4 px-4" data-i18n="th_status">Trạng Thái</th>
+                <th class="py-4 px-5 text-right" data-i18n="th_actions">Xử Lý</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-slate-800/70 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <div id="admin-empty-state" class="hidden py-12 text-center text-slate-400">
+          <i class="fa-solid fa-inbox text-3xl mb-2 text-slate-600"></i>
+          <p data-i18n="adm_empty">Không tìm thấy hồ sơ ứng tuyển nào phù hợp.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Admin Login Modal -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card-gold rounded-2xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="closeModal('admin-login-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl mb-4">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h3 class="font-fantasy text-xl font-bold text-white" data-i18n="login_title">Đăng Nhập Ban Quản Trị #939</h3>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1 mb-5" data-i18n="login_desc">Khu vực dành riêng cho R4/R5 duyệt đơn và cấp vé di cư.</p>
+      
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5" data-i18n="login_pass_lbl">Mật khẩu quản trị</label>
+          <input type="password" id="admin-password-input" required placeholder="••••••••"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-500 text-white text-sm outline-none">
+        </div>
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-center justify-between">
+          <span data-i18n="login_hint">Mật khẩu mặc định của bạn:</span>
+          <code class="font-mono font-bold bg-obsidian-950 px-2 py-0.5 rounded text-amber-400">939admin</code>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all cursor-pointer">
+          <span data-i18n="login_btn">Truy Cập Bảng Điều Khiển</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Applicant Review & Action Modal -->
+  <div id="review-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card-gold rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative my-8">
+      <button onclick="closeModal('review-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      
+      <div id="review-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Edit Migration Slots Modal -->
+  <div id="slots-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card-gold rounded-2xl max-w-lg w-full p-6 sm:p-8 relative">
+      <button onclick="closeModal('slots-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <h3 class="font-fantasy text-xl font-bold text-white mb-1" data-i18n="slots_modal_title">Cập Nhật Chỉ Tiêu Di Cư</h3>
+      <p class="text-xs text-slate-400 mb-5" data-i18n="slots_modal_desc">Điều chỉnh số lượng vé tối đa và số vé đã cấp cho từng phân khúc lực chiến.</p>
+      
+      <form onsubmit="saveSlotSettings(event)" class="space-y-4">
+        <div class="p-3.5 rounded-xl bg-obsidian-950/80 border border-slate-800 space-y-3">
+          <div class="text-xs font-bold text-amber-400 uppercase">Tier 1: T5 / High Power (50M+)</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] text-slate-400">Đã nhận (Filled)</label>
+              <input type="number" id="slot-t1-filled" min="0" required class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian-900 border border-slate-700 text-white text-sm">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400">Tổng chỉ tiêu (Total)</label>
+              <input type="number" id="slot-t1-total" min="1" required class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian-900 border border-slate-700 text-white text-sm">
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-obsidian-950/80 border border-slate-800 space-y-3">
+          <div class="text-xs font-bold text-sky-400 uppercase">Tier 2: Active Fighters (30M - 50M)</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] text-slate-400">Đã nhận (Filled)</label>
+              <input type="number" id="slot-t2-filled" min="0" required class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian-900 border border-slate-700 text-white text-sm">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400">Tổng chỉ tiêu (Total)</label>
+              <input type="number" id="slot-t2-total" min="1" required class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian-900 border border-slate-700 text-white text-sm">
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-obsidian-950/80 border border-slate-800 space-y-3">
+          <div class="text-xs font-bold text-purple-400 uppercase">Tier 3: Rally / Garrison Leaders</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] text-slate-400">Đã nhận (Filled)</label>
+              <input type="number" id="slot-t3-filled" min="0" required class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian-900 border border-slate-700 text-white text-sm">
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400">Tổng chỉ tiêu (Total)</label>
+              <input type="number" id="slot-t3-total" min="1" required class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian-900 border border-slate-700 text-white text-sm">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all cursor-pointer">
+          <span data-i18n="btn_save_slots">Lưu Thay Đổi</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-obsidian-950 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-dragon text-amber-500"></i>
+        <span class="font-semibold text-slate-300">939 RECRUITMENT</span>
+        <span>• Kingdom #939 Official Migration Portal (Call of Dragons)</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="handleAdminNavClick()" class="hover:text-amber-400 transition-colors cursor-pointer">R4/R5 Portal</button>
+        <span>•</span>
+        <span>Built for KD #939 Leadership</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // --- GLOBAL STATE ---
+    let currentLang = 'vi'; // 'vi' or 'en'
+    let isAdminAuthenticated = false;
+    let adminPassword = '939admin';
+    let currentUser = null;
+    let db = null;
+    let auth = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'kd939-recruitment';
+
+    // Default sample applications (used if Firestore is empty or initializing)
+    const defaultApplications = [
+      {
+        id: "app_8829104",
+        ign: "ValkyrieVN",
+        lordId: "8829104",
+        server: "#912",
+        vip: "VIP 15",
+        power: 56.4,
+        merits: 185.2,
+        deads: "2.4M",
+        legion: "Magic / Mage",
+        heroes: "Lilya/Velyn (Awakened), Thundelyn/Bertrand",
+        discord: "valkyrie_vn#9912",
+        social: "Zalo: 0912345678",
+        screenshot: "https://placehold.co/800x450/121827/f59e0b?text=KD+912+Stats+56.4M+Power",
+        note: "Đã chuẩn bị đủ vé di cư, muốn tham gia team đánh đèo chính của 939.",
+        status: "APPROVED",
+        adminNote: "Hồ sơ xuất sắc! Đã giữ 1 vé T5 cho bạn. Liên hệ R4 @DragonKing trên Discord để nhận hướng dẫn bay.",
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: "app_7741209",
+        ign: "ShadowRider",
+        lordId: "7741209",
+        server: "#928",
+        vip: "VIP 14",
+        power: 42.8,
+        merits: 112.5,
+        deads: "1.5M",
+        legion: "Cavalry",
+        heroes: "Emrys/Bakshi (Awakened), Forondil/Theodore",
+        discord: "shadowrider_cod",
+        social: "",
+        screenshot: "",
+        note: "Chuyên đánh kỵ binh móc hậu và săn farm địch trong KvK.",
+        status: "INTERVIEW",
+        adminNote: "Chỉ số kỵ binh rất tốt. R4 đã gửi lời mời kết bạn Discord để trao đổi nhanh về lịch hoạt động.",
+        createdAt: Date.now() - 86400000
+      },
+      {
+        id: "app_6630192",
+        ign: "AetherLord",
+        lordId: "6630192",
+        server: "#904",
+        vip: "VIP 13",
+        power: 34.2,
+        merits: 64.0,
+        deads: "950K",
+        legion: "Marksman",
+        heroes: "Kinnara/Nico, Maggrat/Zayda",
+        discord: "aether_lord904",
+        social: "FB: Aether Gaming",
+        screenshot: "",
+        note: "Hoạt động chăm chỉ mỗi ngày, tìm vương quốc đoàn kết không nội chiến.",
+        status: "PENDING",
+        adminNote: "",
+        createdAt: Date.now() - 3600000 * 5
+      }
+    ];
+
+    let applicationsList = [...defaultApplications];
+
+    let slotConfig = {
+      t1_filled: 7,
+      t1_total: 10,
+      t2_filled: 14,
+      t2_total: 20,
+      t3_filled: 3,
+      t3_total: 5
+    };
+
+    // --- BILINGUAL DICTIONARY ---
+    const translations = {
+      vi: {
+        nav_subtitle: "Call of Dragons • Cổng Tuyển Quân Di Cư",
+        nav_why: "Tại sao chọn #939",
+        nav_slots: "Chỉ tiêu di cư",
+        nav_apply: "Nộp đơn ứng tuyển",
+        nav_status: "Tra cứu hồ sơ",
+        nav_admin: "Quản trị (R4/R5)",
+        hero_badge: "MỞ CỔNG TIẾP NHẬN DI CƯ • CALL OF DRAGONS",
+        hero_subtitle: "Chiêu Mộ Chiến Binh Tinh Nhuệ Từ Các Server Gia Nhập Vương Quốc #939",
+        hero_desc: "Chúng tôi tìm kiếm những Lãnh Chúa nhiệt huyết, giàu kinh nghiệm thực chiến KvK/SoS và tinh thần đồng đội cao để cùng chinh phục mọi mùa giải. Không nội chiến – Tổ chức bài bản – Cộng đồng quốc tế & Việt Nam đoàn kết.",
+        hero_cta_apply: "Đăng Ký Gia Nhập Ngay",
+        hero_cta_status: "Kiểm Tra Trạng Thái Đơn",
+        stat_kingdom: "Vương Quốc Thống Nhất",
+        stat_civilwar: "Nội Chiến / Drama",
+        stat_timezone: "Hỗ Trợ Đa Múi Giờ",
+        stat_tickets: "Tổng Chỉ Tiêu Vé Di Cư",
+        why_title: "Quyền Lợi Khi Chuyển Về Vương Quốc #939",
+        why_subtitle: "Môi trường phát triển bền vững cho cả người chơi nạp và người chơi cày cuốc chăm chỉ.",
+        perk1_title: "Ban Lãnh Đạo Kinh Nghiệm",
+        perk1_desc: "Đội ngũ R4/R5 có kinh nghiệm điều quân qua nhiều mùa KvK/SoS, chiến thuật rõ ràng, phân chia mục tiêu công bằng và minh bạch.",
+        perk2_title: "Xoay Vòng MGE & Phần Thưởng",
+        perk2_desc: "Sự kiện Thống Đốc Mạnh Nhất (MGE) được sắp xếp thứ hạng minh bạch cho các đầu tàu Rally/Garrison và thành viên đóng góp tích cực.",
+        perk3_title: "Cộng Đồng Đoàn Kết & Sôi Động",
+        perk3_desc: "Hỗ trợ tài nguyên xây dựng, săn Behemoth hàng ngày, Discord hoạt động sôi nổi giao lưu giữa anh em Việt Nam và bạn bè quốc tế.",
+        slots_tag: "CẬP NHẬT TRỰC TIẾP TỪ HỘI ĐỒNG #939",
+        slots_title: "Chỉ Tiêu Tuyển Quân & Vé Di Cư",
+        slots_note: "* Số lượng slot tự động cập nhật khi R4/R5 phê duyệt hồ sơ.",
+        form_title: "Hồ Sơ Đăng Ký Di Cư Về #939",
+        form_subtitle: "Vui lòng điền chính xác thông số nhân vật trong Call of Dragons để R4/R5 xét duyệt.",
+        lbl_ign: "Tên Nhân Vật (In-Game Name)",
+        lbl_lord_id: "Lord ID (Dùng để tra cứu đơn)",
+        lbl_server: "Server Hiện Tại (Current Kingdom)",
+        lbl_vip: "Cấp Độ VIP (VIP Level)",
+        lbl_power: "Lực Chiến (Triệu / M)",
+        lbl_merits: "Công Trạng / Merits (M)",
+        lbl_deads: "Lính Tử Trận (Units Lost)",
+        lbl_legion: "Binh Chủng Chủ Lực (Main Legion)",
+        lbl_heroes: "Cặp Tướng Chính (Main Heroes)",
+        lbl_discord: "Discord Username (Bắt buộc)",
+        lbl_social: "Zalo / Facebook / Telegram (Tùy chọn)",
+        lbl_screenshot: "Link Ảnh Hồ Sơ / Bảng Thành Tích (Imgur, Discord, Lightshot...)",
+        lbl_note: "Giới Thiệu Thêm / Số Lượng Vé Di Cư Đang Có",
+        btn_submit_app: "Gửi Hồ Sơ Ứng Tuyển Về #939",
+        lookup_title: "Tra Cứu Hồ Sơ",
+        lookup_subtitle: "Nhập Lord ID để xem kết quả xét duyệt",
+        btn_lookup: "Kiểm Tra Ngay",
+        lookup_demo_hint: "ID mẫu thử nghiệm:",
+        req_title: "Tiêu Chuẩn Tuyển Chọn",
+        req_1: "Tỷ lệ Công trạng (Merits) tương xứng với Lực chiến (Ưu tiên người chơi năng nổ đánh chiến trường).",
+        req_2: "Tuân thủ tuyệt đối luật Vương quốc #939, không tự ý tấn công thành viên cùng server.",
+        req_3: "Có mặt trên Discord trong các trận đánh lớn (Mở đèo, tranh đoạt đền/rồng).",
+        req_4: "Hỗ trợ phỏng vấn nhanh qua Discord trước khi cấp vé chính thức.",
+        adm_title: "Quản Lý Tuyển Dụng Vương Quốc #939",
+        adm_export: "Xuất Excel (CSV)",
+        adm_edit_slots: "Cài Đặt Chỉ Tiêu",
+        adm_back: "Về Trang Chính",
+        kpi_total: "Tổng Hồ Sơ",
+        kpi_pending: "Chờ Duyệt",
+        kpi_approved: "Đã Duyệt (Giữ Vé)",
+        kpi_avg_power: "Lực Chiến TB",
+        kpi_total_merits: "Tổng Công Trạng",
+        flt_all_status: "Tất cả trạng thái",
+        status_pending: "Chờ duyệt",
+        status_interview: "Cần phỏng vấn",
+        status_approved: "Đã duyệt (Giữ vé)",
+        status_rejected: "Từ chối",
+        sort_newest: "Mới nhất trước",
+        sort_power: "Lực chiến cao -> thấp",
+        sort_merits: "Công trạng cao -> thấp",
+        th_player: "Người Chơi / ID",
+        th_server: "Server / VIP",
+        th_stats: "Lực Chiến / Merits",
+        th_legion: "Binh Chủng & Tướng",
+        th_contact: "Liên Hệ",
+        th_status: "Trạng Thái",
+        th_actions: "Xử Lý",
+        adm_empty: "Không tìm thấy hồ sơ ứng tuyển nào phù hợp.",
+        login_title: "Đăng Nhập Ban Quản Trị #939",
+        login_desc: "Khu vực dành riêng cho R4/R5 duyệt đơn và cấp vé di cư.",
+        login_pass_lbl: "Mật khẩu quản trị",
+        login_hint: "Mật khẩu mặc định của bạn:",
+        login_btn: "Truy Cập Bảng Điều Khiển",
+        slots_modal_title: "Cập Nhật Chỉ Tiêu Di Cư",
+        slots_modal_desc: "Điều chỉnh số lượng vé tối đa và số vé đã cấp cho từng phân khúc lực chiến.",
+        btn_save_slots: "Lưu Thay Đổi",
+        slot_remaining: "Còn trống",
+        slot_filled: "Đã nhận"
+      },
+      en: {
+        nav_subtitle: "Call of Dragons • Official Migration Portal",
+        nav_why: "Why Join #939",
+        nav_slots: "Migration Slots",
+        nav_apply: "Apply Now",
+        nav_status: "Check Status",
+        nav_admin: "Admin (R4/R5)",
+        hero_badge: "MIGRATION GATES OPEN • CALL OF DRAGONS",
+        hero_subtitle: "Recruiting Elite Warriors From Across Kingdoms to Join KD #939",
+        hero_desc: "We are looking for active, battle-hardened Lords with strong KvK/SoS spirit to conquer upcoming seasons together. Zero civil war – Organized leadership – United international & Vietnamese community.",
+        hero_cta_apply: "Submit Migration Application",
+        hero_cta_status: "Check Application Status",
+        stat_kingdom: "Unified Kingdom",
+        stat_civilwar: "Civil War / Drama",
+        stat_timezone: "Multi-Timezone Active",
+        stat_tickets: "Total Migration Slots",
+        why_title: "Why Migrate to Kingdom #939?",
+        why_subtitle: "A thriving, fair, and competitive environment for both rallies and active F2P/low-spender fighters.",
+        perk1_title: "Experienced Leadership",
+        perk1_desc: "Veteran R4/R5 council with multi-season KvK/SoS command experience, clear battle plans, and transparent objectives.",
+        perk2_title: "Fair MGE & Reward Rotation",
+        perk2_desc: "Fixed and transparent Mightiest Governor (MGE) rankings dedicated to rally/garrison leads and top merit contributors.",
+        perk3_title: "United & Active Community",
+        perk3_desc: "Daily Behemoth raids, resource support, and a lively Discord uniting Vietnamese and international players 24/7.",
+        slots_tag: "LIVE UPDATE FROM #939 COUNCIL",
+        slots_title: "Recruitment Quotas & Migration Slots",
+        slots_note: "* Slots update automatically as R4/R5 approve incoming applications.",
+        form_title: "KD #939 Migration Application",
+        form_subtitle: "Please enter accurate Call of Dragons character stats for R4/R5 evaluation.",
+        lbl_ign: "In-Game Name (IGN)",
+        lbl_lord_id: "Lord ID (Used for status lookup)",
+        lbl_server: "Current Kingdom / Server",
+        lbl_vip: "VIP Level",
+        lbl_power: "Current Power (Millions)",
+        lbl_merits: "Total Merits (Millions)",
+        lbl_deads: "Units Lost / Dead Troops",
+        lbl_legion: "Main Legion Focus",
+        lbl_heroes: "Main Hero Pairings",
+        lbl_discord: "Discord Username (Required)",
+        lbl_social: "Zalo / Facebook / Telegram (Optional)",
+        lbl_screenshot: "Stats Screenshot URL (Imgur, Discord, Lightshot...)",
+        lbl_note: "Additional Notes / Available Migration Permits",
+        btn_submit_app: "Submit Application to KD #939",
+        lookup_title: "Application Status Lookup",
+        lookup_subtitle: "Enter your Lord ID to check review status",
+        btn_lookup: "Check Status",
+        lookup_demo_hint: "Sample Lord IDs:",
+        req_title: "Recruitment Requirements",
+        req_1: "Healthy Merit-to-Power ratio (Active field fighters and team players prioritized).",
+        req_2: "Strict adherence to KD #939 kingdom rules; zero rogue city attacks.",
+        req_3: "Discord presence during major KvK pass openings and dragon/altar fights.",
+        req_4: "Brief Discord voice/text interview required before final ticket reservation.",
+        adm_title: "Kingdom #939 Recruitment Command",
+        adm_export: "Export CSV (Excel)",
+        adm_edit_slots: "Edit Slot Quotas",
+        adm_back: "Back to Public Site",
+        kpi_total: "Total Applicants",
+        kpi_pending: "Pending Review",
+        kpi_approved: "Approved (Reserved)",
+        kpi_avg_power: "Average Power",
+        kpi_total_merits: "Combined Merits",
+        flt_all_status: "All Statuses",
+        status_pending: "Pending Review",
+        status_interview: "Interview Requested",
+        status_approved: "Approved (Ticket Reserved)",
+        status_rejected: "Declined",
+        sort_newest: "Newest First",
+        sort_power: "Power: High to Low",
+        sort_merits: "Merits: High to Low",
+        th_player: "Player / Lord ID",
+        th_server: "Server / VIP",
+        th_stats: "Power / Merits",
+        th_legion: "Legion & Heroes",
+        th_contact: "Contact",
+        th_status: "Status",
+        th_actions: "Actions",
+        adm_empty: "No matching applications found.",
+        login_title: "KD #939 Leadership Login",
+        login_desc: "Restricted area for R4/R5 officers to review applicants and manage slots.",
+        login_pass_lbl: "Admin Password",
+        login_hint: "Your default demo password:",
+        login_btn: "Access Dashboard",
+        slots_modal_title: "Update Migration Slot Quotas",
+        slots_modal_desc: "Adjust maximum migration permits and filled counts per power bracket.",
+        btn_save_slots: "Save Changes",
+        slot_remaining: "Available",
+        slot_filled: "Filled"
+      }
+    };
+
+    // --- FIREBASE INITIALIZATION ---
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+              setupRealtimeListeners();
+            }
+          });
+        } else {
+          // Standalone local fallback if run outside cloud environment
+          renderSlots();
+          renderAdminTable();
+        }
+      } catch (err) {
+        console.error("Firebase init fallback:", err);
+        renderSlots();
+        renderAdminTable();
+      }
+    }
+
+    function setupRealtimeListeners() {
+      if (!db || !currentUser) return;
+
+      // Listen to Public Applications Collection
+      const appsCol = collection(db, 'artifacts', appId, 'public', 'data', 'applications');
+      onSnapshot(appsCol, async (snapshot) => {
+        if (snapshot.empty) {
+          // Seed initial demo data once so the portal looks alive immediately
+          for (const item of defaultApplications) {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applications', item.id), item);
+          }
+        } else {
+          const fetched = [];
+          snapshot.forEach((docSnap) => {
+            fetched.push(docSnap.data());
+          });
+          applicationsList = fetched;
+          renderAdminTable();
+        }
+      }, (error) => {
+        console.error("Firestore applications listener error:", error);
+      });
+
+      // Listen to Slot Configuration Document
+      const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'slots');
+      onSnapshot(configDocRef, async (docSnap) => {
+        if (docSnap.exists()) {
+          slotConfig = docSnap.data();
+        } else {
+          await setDoc(configDocRef, slotConfig);
+        }
+        renderSlots();
+      }, (error) => {
+        console.error("Firestore slots listener error:", error);
+      });
+    }
+
+    // --- LANGUAGE SWITCHING ---
+    window.toggleLanguage = function() {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      applyTranslations();
+      renderSlots();
+      renderAdminTable();
+      showToast(
+        currentLang === 'vi' ? 'Đã chuyển sang Tiếng Việt' : 'Switched to English',
+        'info'
+      );
+    };
+
+    function applyTranslations() {
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.getElementById('current-lang-label').textContent = currentLang === 'vi' ? 'VI → EN' : 'EN → VI';
+    }
+
+    // --- TOAST NOTIFICATIONS (Replaces alert) ---
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/60 text-rose-200',
+        info: 'bg-obsidian-800/95 border-amber-500/60 text-amber-200'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-amber-400'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl border shadow-2xl backdrop-blur-md text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-base"></i>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // --- RENDER MIGRATION SLOTS ---
+    function renderSlots() {
+      const dict = translations[currentLang];
+      const totalSlots = Number(slotConfig.t1_total) + Number(slotConfig.t2_total) + Number(slotConfig.t3_total);
+      const heroDisplay = document.getElementById('hero-total-slots-display');
+      if (heroDisplay) heroDisplay.textContent = totalSlots;
+
+      const tiers = [
+        {
+          title: currentLang === 'vi' ? 'Nhóm T5 / Lực Chiến Cao (50M+)' : 'T5 / High Power Bracket (50M+)',
+          desc: currentLang === 'vi' ? 'Ưu tiên người chơi sở hữu lính T5 và công trạng thực chiến cao.' : 'Priority for unlocked T5 troops & high battlefield merits.',
+          filled: Number(slotConfig.t1_filled),
+          total: Number(slotConfig.t1_total),
+          color: 'amber',
+          icon: 'fa-crown'
+        },
+        {
+          title: currentLang === 'vi' ? 'Chiến Binh Chủ Lực (30M - 50M)' : 'Core Field Fighters (30M - 50M)',
+          desc: currentLang === 'vi' ? 'Năng nổ tham gia đánh đèo, hỗ trợ đồng đội và hoạt động sự kiện.' : 'Active open-field fighters & regular event participants.',
+          filled: Number(slotConfig.t2_filled),
+          total: Number(slotConfig.t2_total),
+          color: 'sky',
+          icon: 'fa-shield-halved'
+        },
+        {
+          title: currentLang === 'vi' ? 'Đầu Tàu Rally / Garrison' : 'Rally & Garrison Leaders',
+          desc: currentLang === 'vi' ? 'Sở hữu cặp tướng thức tỉnh chuyên công thành/thủ đèo.' : 'Awakened meta hero pairings & strong artifact setups.',
+          filled: Number(slotConfig.t3_filled),
+          total: Number(slotConfig.t3_total),
+          color: 'purple',
+          icon: 'fa-fire-flame-curved'
+        }
+      ];
+
+      const container = document.getElementById('slots-cards-container');
+      container.innerHTML = tiers.map(tier => {
+        const remaining = Math.max(0, tier.total - tier.filled);
+        const pct = Math.min(100, Math.round((tier.filled / tier.total) * 100));
+        
+        const badgeClass = tier.color === 'amber' ? 'text-amber-400 bg-amber-500/15 border-amber-500/30' :
+                           tier.color === 'sky' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' :
+                           'text-purple-400 bg-purple-500/15 border-purple-500/30';
+        const barClass = tier.color === 'amber' ? 'bg-gradient-to-r from-amber-500 to-amber-300' :
+                         tier.color === 'sky' ? 'bg-gradient-to-r from-sky-500 to-sky-300' :
+                         'bg-gradient-to-r from-purple-500 to-purple-300';
+
+        return `
+          <div class="glass-card rounded-2xl p-6 border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl border flex items-center justify-center ${badgeClass}">
+                  <i class="fa-solid ${tier.icon}"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-gaming font-bold uppercase tracking-wider border ${badgeClass}">
+                  ${dict.slot_remaining}: ${remaining}/${tier.total}
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-1.5">${tier.title}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-5">${tier.desc}</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-400">${dict.slot_filled}: <strong class="text-white">${tier.filled}</strong></span>
+                <span class="text-slate-300">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-obsidian-950 rounded-full overflow-hidden border border-slate-800">
+                <div class="h-full ${barClass} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- SUBMIT APPLICATION ---
+    window.handleApplicationSubmit = async function(e) {
+      e.preventDefault();
+      
+      const lordId = document.getElementById('app-lord-id').value.trim();
+      const newApp = {
+        id: 'app_' + lordId,
+        ign: document.getElementById('app-ign').value.trim(),
+        lordId: lordId,
+        server: document.getElementById('app-server').value.trim(),
+        vip: document.getElementById('app-vip').value,
+        power: parseFloat(document.getElementById('app-power').value) || 0,
+        merits: parseFloat(document.getElementById('app-merits').value) || 0,
+        deads: document.getElementById('app-deads').value.trim(),
+        legion: document.getElementById('app-legion').value,
+        heroes: document.getElementById('app-heroes').value.trim(),
+        discord: document.getElementById('app-discord').value.trim(),
+        social: document.getElementById('app-social').value.trim(),
+        screenshot: document.getElementById('app-screenshot').value.trim(),
+        note: document.getElementById('app-note').value.trim(),
+        status: 'PENDING',
+        adminNote: '',
+        createdAt: Date.now()
+      };
+
+      const btn = document.getElementById('submit-app-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+
+      try {
+        if (db && currentUser) {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applications', newApp.id), newApp);
+        } else {
+          const existingIdx = applicationsList.findIndex(a => a.lordId === lordId);
+          if (existingIdx >= 0) applicationsList[existingIdx] = newApp;
+          else applicationsList.unshift(newApp);
+          renderAdminTable();
+        }
+
+        e.target.reset();
+        showToast(
+          currentLang === 'vi'
+            ? `Đã gửi hồ sơ thành công! Dùng Lord ID (${lordId}) để tra cứu kết quả.`
+            : `Application submitted! Use Lord ID (${lordId}) to check your status.`,
+          'success'
+        );
+
+        // Automatically show their status in the lookup box
+        document.getElementById('lookup-lord-id').value = lordId;
+        performLookup(lordId);
+      } catch (err) {
+        console.error(err);
+        showToast(currentLang === 'vi' ? 'Có lỗi xảy ra, vui lòng thử lại!' : 'Submission error, please try again.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+      }
+    };
+
+    // --- STATUS LOOKUP ---
+    window.handleStatusLookup = function(e) {
+      e.preventDefault();
+      const id = document.getElementById('lookup-lord-id').value.trim();
+      performLookup(id);
+    };
+
+    window.quickLookup = function(id) {
+      document.getElementById('lookup-lord-id').value = id;
+      performLookup(id);
+    };
+
+    function performLookup(lordId) {
+      const box = document.getElementById('lookup-result-box');
+      const found = applicationsList.find(a => a.lordId === lordId);
+      box.classList.remove('hidden');
+
+      if (!found) {
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm">
+            <i class="fa-solid fa-circle-xmark mr-1.5"></i>
+            ${currentLang === 'vi'
+              ? `Không tìm thấy hồ sơ nào với Lord ID <strong>${lordId}</strong>.`
+              : `No application found for Lord ID <strong>${lordId}</strong>.`}
+          </div>
+        `;
+        return;
+      }
+
+      const statusBadge = getStatusBadgeHTML(found.status);
+      const defaultMsg = {
+        PENDING: currentLang === 'vi' ? 'Hồ sơ của bạn đang chờ R4/R5 xem xét. Vui lòng kiểm tra lại sau.' : 'Your application is awaiting R4/R5 review. Please check back soon.',
+        INTERVIEW: currentLang === 'vi' ? 'Ban lãnh đạo muốn trao đổi nhanh với bạn qua Discord.' : 'Leadership would like a brief chat with you on Discord.',
+        APPROVED: currentLang === 'vi' ? 'Chúc mừng! Bạn đã được duyệt vé di cư về Vương quốc #939.' : 'Congratulations! Your migration slot to KD #939 is approved.',
+        REJECTED: currentLang === 'vi' ? 'Rất tiếc, hồ sơ của bạn chưa phù hợp với đợt tuyển quân này.' : 'Unfortunately, your profile does not meet current migration criteria.'
+      };
+
+      box.innerHTML = `
+        <div class="p-4 rounded-xl bg-obsidian-950/90 border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white text-base">${escapeHTML(found.ign)}</div>
+              <div class="text-xs text-slate-400">ID: ${escapeHTML(found.lordId)} • ${escapeHTML(found.server)}</div>
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs bg-obsidian-900 p-2.5 rounded-lg border border-slate-800">
+            <div><span class="text-slate-400">Power:</span> <strong class="text-amber-400">${found.power}M</strong></div>
+            <div><span class="text-slate-400">Merits:</span> <strong class="text-emerald-400">${found.merits}M</strong></div>
+          </div>
+          <div class="text-xs text-slate-300 leading-relaxed bg-slate-800/50 p-3 rounded-lg border border-slate-700/60">
+            <div class="font-semibold text-amber-400 mb-1">
+              <i class="fa-solid fa-comment-dots mr-1"></i>
+              ${currentLang === 'vi' ? 'Phản hồi từ R4/R5:' : 'Leadership Note:'}
+            </div>
+            ${found.adminNote ? escapeHTML(found.adminNote) : defaultMsg[found.status]}
+          </div>
+        </div>
+      `;
+    }
+
+    function getStatusBadgeHTML(status) {
+      const dict = translations[currentLang];
+      switch (status) {
+        case 'APPROVED':
+          return `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${dict.status_approved}</span>`;
+        case 'INTERVIEW':
+          return `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">${dict.status_interview}</span>`;
+        case 'REJECTED':
+          return `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">${dict.status_rejected}</span>`;
+        default:
+          return `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">${dict.status_pending}</span>`;
+      }
+    }
+
+    // --- ADMIN NAVIGATION & AUTH ---
+    window.handleAdminNavClick = function() {
+      if (isAdminAuthenticated) {
+        switchView('admin');
+      } else {
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+        document.getElementById('admin-password-input').focus();
+      }
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-password-input').value;
+      if (input === adminPassword) {
+        isAdminAuthenticated = true;
+        closeModal('admin-login-modal');
+        document.getElementById('admin-password-input').value = '';
+        switchView('admin');
+        showToast(currentLang === 'vi' ? 'Chào mừng R4/R5 quay trở lại!' : 'Welcome back, Leadership!', 'success');
+      } else {
+        showToast(currentLang === 'vi' ? 'Sai mật khẩu quản trị!' : 'Incorrect admin password!', 'error');
+      }
+    };
+
+    window.logoutAdmin = function() {
+      isAdminAuthenticated = false;
+      switchView('public');
+      showToast(currentLang === 'vi' ? 'Đã đăng xuất khỏi trang quản trị.' : 'Logged out of Admin Portal.', 'info');
+    };
+
+    window.switchView = function(view) {
+      const publicView = document.getElementById('public-view');
+      const adminView = document.getElementById('admin-view');
+      const publicNav = document.getElementById('public-nav-links');
+
+      if (view === 'admin') {
+        publicView.classList.add('hidden');
+        publicNav.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAdminTable();
+      } else {
+        adminView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+        publicNav.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    // --- RENDER ADMIN DASHBOARD TABLE & KPIS ---
+    window.renderAdminTable = function() {
+      // Update KPIs
+      const total = applicationsList.length;
+      const pending = applicationsList.filter(a => a.status === 'PENDING').length;
+      const approved = applicationsList.filter(a => a.status === 'APPROVED').length;
+      const avgPower = total > 0 ? (applicationsList.reduce((acc, a) => acc + Number(a.power || 0), 0) / total).toFixed(1) : 0;
+      const totalMerits = applicationsList.reduce((acc, a) => acc + Number(a.merits || 0), 0).toFixed(1);
+
+      document.getElementById('kpi-total-val').textContent = total;
+      document.getElementById('kpi-pending-val').textContent = pending;
+      document.getElementById('kpi-approved-val').textContent = approved;
+      document.getElementById('kpi-avg-power-val').textContent = avgPower + 'M';
+      document.getElementById('kpi-total-merits-val').textContent = totalMerits + 'M';
+
+      // Filter & Sort
+      const query = (document.getElementById('admin-search-input')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('admin-status-filter')?.value || 'ALL';
+      const sortFilter = document.getElementById('admin-sort-filter')?.value || 'NEWEST';
+
+      let filtered = applicationsList.filter(app => {
+        const matchQuery = app.ign.toLowerCase().includes(query) ||
+                           app.lordId.toLowerCase().includes(query) ||
+                           app.server.toLowerCase().includes(query) ||
+                           app.discord.toLowerCase().includes(query);
+        const matchStatus = statusFilter === 'ALL' || app.status === statusFilter;
+        return matchQuery && matchStatus;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortFilter === 'POWER_DESC') return Number(b.power) - Number(a.power);
+        if (sortFilter === 'MERITS_DESC') return Number(b.merits) - Number(a.merits);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      const tbody = document.getElementById('admin-table-body');
+      const emptyState = document.getElementById('admin-empty-state');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered.map(app => `
+        <tr class="hover:bg-obsidian-800/50 transition-colors">
+          <td class="py-4 px-5">
+            <div class="font-bold text-white">${escapeHTML(app.ign)}</div>
+            <div class="text-xs font-gaming text-slate-400">ID: ${escapeHTML(app.lordId)}</div>
+          </td>
+          <td class="py-4 px-4">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-gaming font-bold text-xs">${escapeHTML(app.server)}</span>
+            <div class="text-xs text-slate-400 mt-1">${escapeHTML(app.vip)}</div>
+          </td>
+          <td class="py-4 px-4">
+            <div class="font-gaming font-bold text-amber-400 text-base">${app.power}M Power</div>
+            <div class="text-xs text-emerald-400">${app.merits}M Merits • ${escapeHTML(app.deads)} Deads</div>
+          </td>
+          <td class="py-4 px-4">
+            <div class="text-xs font-semibold text-slate-200">${escapeHTML(app.legion)}</div>
+            <div class="text-xs text-slate-400 truncate max-w-[180px]" title="${escapeHTML(app.heroes)}">${escapeHTML(app.heroes)}</div>
+          </td>
+          <td class="py-4 px-4">
+            <div class="text-xs text-indigo-300 font-medium"><i class="fa-brands fa-discord mr-1"></i>${escapeHTML(app.discord)}</div>
+            ${app.social ? `<div class="text-[11px] text-slate-400 mt-0.5 truncate max-w-[140px]">${escapeHTML(app.social)}</div>` : ''}
+          </td>
+          <td class="py-4 px-4">
+            ${getStatusBadgeHTML(app.status)}
+          </td>
+          <td class="py-4 px-5 text-right">
+            <button onclick="openReviewModal('${app.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition-all cursor-pointer">
+              <i class="fa-solid fa-pen-to-square mr-1"></i>
+              ${currentLang === 'vi' ? 'Chi tiết / Duyệt' : 'Review'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    };
+
+    // --- REVIEW APPLICANT MODAL ---
+    window.openReviewModal = function(appIdKey) {
+      const app = applicationsList.find(a => a.id === appIdKey);
+      if (!app) return;
+
+      const content = document.getElementById('review-modal-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-5">
+          <div>
+            <h3 class="font-fantasy text-xl font-bold text-white">${escapeHTML(app.ign)} <span class="text-sm font-gaming text-amber-400">(${escapeHTML(app.server)})</span></h3>
+            <p class="text-xs text-slate-400">Lord ID: ${escapeHTML(app.lordId)} • ${escapeHTML(app.vip)}</p>
+          </div>
+          ${getStatusBadgeHTML(app.status)}
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+          <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800">
+            <div class="text-[11px] text-slate-400 uppercase">Power</div>
+            <div class="font-gaming text-xl font-bold text-amber-400">${app.power}M</div>
+          </div>
+          <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800">
+            <div class="text-[11px] text-slate-400 uppercase">Merits</div>
+            <div class="font-gaming text-xl font-bold text-emerald-400">${app.merits}M</div>
+          </div>
+          <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800">
+            <div class="text-[11px] text-slate-400 uppercase">Units Lost</div>
+            <div class="font-gaming text-xl font-bold text-rose-400">${escapeHTML(app.deads)}</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm bg-obsidian-950/70 p-4 rounded-xl border border-slate-800 mb-5">
+          <div><span class="text-slate-400">Binh chủng / Legion:</span> <strong class="text-white">${escapeHTML(app.legion)}</strong></div>
+          <div><span class="text-slate-400">Cặp tướng / Heroes:</span> <strong class="text-white">${escapeHTML(app.heroes)}</strong></div>
+          <div><span class="text-slate-400">Discord:</span> <strong class="text-indigo-300">${escapeHTML(app.discord)}</strong> ${app.social ? `• <span class="text-slate-300">${escapeHTML(app.social)}</span>` : ''}</div>
+          ${app.note ? `<div><span class="text-slate-400">Lời nhắn ứng viên:</span> <p class="text-slate-200 mt-1 italic">"${escapeHTML(app.note)}"</p></div>` : ''}
+          ${app.screenshot ? `
+            <div class="pt-2">
+              <span class="text-slate-400 block mb-1.5">Ảnh minh họa:</span>
+              <a href="${escapeHTML(app.screenshot)}" target="_blank" class="inline-flex items-center gap-1.5 text-amber-400 hover:underline text-xs">
+                <i class="fa-solid fa-up-right-from-square"></i> Mở link ảnh hồ sơ
+              </a>
+            </div>
+          ` : ''}
+        </div>
+
+        <form onsubmit="saveApplicationDecision(event, '${app.id}')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">
+              ${currentLang === 'vi' ? 'Cập Nhật Trạng Thái' : 'Update Application Status'}
+            </label>
+            <select id="review-status-select" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white text-sm outline-none">
+              <option value="PENDING" ${app.status === 'PENDING' ? 'selected' : ''}>${translations[currentLang].status_pending}</option>
+              <option value="INTERVIEW" ${app.status === 'INTERVIEW' ? 'selected' : ''}>${translations[currentLang].status_interview}</option>
+              <option value="APPROVED" ${app.status === 'APPROVED' ? 'selected' : ''}>${translations[currentLang].status_approved}</option>
+              <option value="REJECTED" ${app.status === 'REJECTED' ? 'selected' : ''}>${translations[currentLang].status_rejected}</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">
+              ${currentLang === 'vi' ? 'Lời Nhắn Cho Ứng Viên (Hiển thị khi tra cứu ID)' : 'Public Note for Applicant (Visible on ID Lookup)'}
+            </label>
+            <textarea id="review-admin-note" rows="2" placeholder="VD: Đã duyệt! Liên hệ R4 trên Discord để nhận hướng dẫn di cư..."
+              class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-slate-700 text-white text-sm outline-none">${escapeHTML(app.adminNote || '')}</textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="deleteApplication('${app.id}')" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs font-semibold cursor-pointer">
+              <i class="fa-solid fa-trash mr-1"></i> ${currentLang === 'vi' ? 'Xóa Hồ Sơ' : 'Delete'}
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm cursor-pointer">
+              ${currentLang === 'vi' ? 'Lưu Quyết Định' : 'Save Decision'}
+            </button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('review-modal').classList.remove('hidden');
+    };
+
+    window.saveApplicationDecision = async function(e, appIdKey) {
+      e.preventDefault();
+      const newStatus = document.getElementById('review-status-select').value;
+      const newNote = document.getElementById('review-admin-note').value.trim();
+
+      try {
+        if (db && currentUser) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applications', appIdKey), {
+            status: newStatus,
+            adminNote: newNote
+          });
+        } else {
+          const idx = applicationsList.findIndex(a => a.id === appIdKey);
+          if (idx >= 0) {
+            applicationsList[idx].status = newStatus;
+            applicationsList[idx].adminNote = newNote;
+          }
+          renderAdminTable();
+        }
+        closeModal('review-modal');
+        showToast(currentLang === 'vi' ? 'Đã cập nhật trạng thái hồ sơ!' : 'Application updated!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error updating application', 'error');
+      }
+    };
+
+    window.deleteApplication = async function(appIdKey) {
+      try {
+        if (db && currentUser) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applications', appIdKey));
+        } else {
+          applicationsList = applicationsList.filter(a => a.id !== appIdKey);
+          renderAdminTable();
+        }
+        closeModal('review-modal');
+        showToast(currentLang === 'vi' ? 'Đã xóa hồ sơ.' : 'Application deleted.', 'info');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // --- SLOT SETTINGS MODAL ---
+    window.openSlotSettingsModal = function() {
+      document.getElementById('slot-t1-filled').value = slotConfig.t1_filled;
+      document.getElementById('slot-t1-total').value = slotConfig.t1_total;
+      document.getElementById('slot-t2-filled').value = slotConfig.t2_filled;
+      document.getElementById('slot-t2-total').value = slotConfig.t2_total;
+      document.getElementById('slot-t3-filled').value = slotConfig.t3_filled;
+      document.getElementById('slot-t3-total').value = slotConfig.t3_total;
+      document.getElementById('slots-modal').classList.remove('hidden');
+    };
+
+    window.saveSlotSettings = async function(e) {
+      e.preventDefault();
+      const updated = {
+        t1_filled: Number(document.getElementById('slot-t1-filled').value),
+        t1_total: Number(document.getElementById('slot-t1-total').value),
+        t2_filled: Number(document.getElementById('slot-t2-filled').value),
+        t2_total: Number(document.getElementById('slot-t2-total').value),
+        t3_filled: Number(document.getElementById('slot-t3-filled').value),
+        t3_total: Number(document.getElementById('slot-t3-total').value)
+      };
+
+      try {
+        if (db && currentUser) {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'slots'), updated);
+        } else {
+          slotConfig = updated;
+          renderSlots();
+        }
+        closeModal('slots-modal');
+        showToast(currentLang === 'vi' ? 'Đã cập nhật chỉ tiêu vé di cư!' : 'Migration slots updated!', 'success');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // --- EXPORT TO CSV (EXCEL) ---
+    window.exportToCSV = function() {
+      const headers = ['IGN', 'Lord ID', 'Server', 'VIP', 'Power (M)', 'Merits (M)', 'Units Lost', 'Main Legion', 'Main Heroes', 'Discord', 'Social', 'Status', 'Admin Note'];
+      const rows = applicationsList.map(a => [
+        a.ign, a.lordId, a.server, a.vip, a.power, a.merits, a.deads, a.legion, a.heroes, a.discord, a.social || '', a.status, a.adminNote || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `KD939_Recruitment_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(currentLang === 'vi' ? 'Đã tải xuống file Excel (CSV)!' : 'CSV exported successfully!', 'success');
+    };
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+      renderSlots();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
